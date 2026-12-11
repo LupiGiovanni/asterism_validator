@@ -18,6 +18,7 @@ public:
     void draw (const Asterism& start, const Asterism& destination);
 
     void animate (Movement movement_type, const Asterism& start, const Asterism& destination = Asterism());
+    void animate_path (const std::vector<Asterism>& path);
 
 private:
     std::vector< sf::VertexArray > boards;

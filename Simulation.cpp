@@ -311,14 +311,14 @@ void Simulation::run_A_star (const Asterism& movement_start, const Asterism& mov
         iterations += 1;
     }
 
-    duration = SIMULATION_TIME_STEP * iterations;
+        duration = SIMULATION_TIME_STEP * iterations;
 
-    if (bs.is_destination_reached(d))
-        destination_reached = true;
-    distance_from_destination = bs.calculate_distance(d);
+        if (bs.is_destination_reached(d))
+            destination_reached = true;
+        distance_from_destination = bs.calculate_distance(d);
 
-    if (iterations > MAX_ITERATION_INDEX)
-        max_iterations_exceeded = true;
+        if (iterations > MAX_ITERATION_INDEX)
+            max_iterations_exceeded = true;
 }
 
 void Simulation::print_results () const {

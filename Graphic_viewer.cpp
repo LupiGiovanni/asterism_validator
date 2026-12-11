@@ -728,3 +728,83 @@ void Graphic_viewer::animate_A_star (const Asterism& start, const Asterism& dest
         } else sf::sleep(sf::milliseconds(10));
     }
 }
+
+void Graphic_viewer::animate_path(const std::vector<Asterism>& path) {
+    if (path.empty()) {
+        std::cout << "Warning: attempted to run Graphic_viewer::animate_A_star but 'path' is empty" << std::endl;
+        return;
+    }
+
+    for (int i = 0; i < path.size(); i++) {
+        std::cout << i << ":\t";
+        path[i].print_xy();
+        std::cout << std::endl;
+    }
+    std::cout << std::endl;
+
+    sf::RenderWindow window;
+    window.create(sf::VideoMode(WINDOW_WIDTH, WINDOW_HEIGHT), "", sf::Style::Close | sf::Style::Titlebar);
+
+    Board_set temporary;
+    State current_destination;
+    setup_start_asterism(path.front());
+    setup_destination_asterism(path.back());
+
+    while (window.isOpen()) {
+
+        sf::Event event;
+
+        if (animation_clock.getElapsedTime() >= animation_delay) {
+            int iterations = 0;
+            bool collision_detected = false;
+            clear_trajectories();
+            temporary.teleport_home();
+            temporary.assign_targets(path.front());
+            temporary.teleport(path.front());
+            temporary.assign_targets(path.back());
+
+            for (int i = 2; i < path.size(); i++) {
+                if (collision_detected)
+                    break;
+
+                current_destination = path[i];
+
+                while ( ! temporary.is_destination_reached(current_destination) && ! collision_detected && iterations <= MAX_ITERATION_INDEX ) {
+
+                    while (window.pollEvent(event)) {
+                        if (event.type == sf::Event::Closed) {
+                            window.close();
+                            return;
+                        }
+                    }
+
+                    if (movement_clock.getElapsedTime() >= movement_delay) {
+                        update_trajectories(temporary);
+                        setup_boards(temporary);
+                        window.clear(sf::Color::Black);
+                        window.draw(technical_field);
+                        window.draw(fov_large);
+                        window.draw(fov_small);
+                        for (int j = 0; j < BOARDS_COUNT; j++) {
+                            window.draw(pom_ranges[j]);
+                            window.draw(trajectories[j]);
+                            window.draw(boards[j]);
+                            window.draw(start_asterism[j]);
+                            window.draw(destination_asterism[j]);
+                        }
+                        window.display();
+
+                        temporary.step_move(current_destination);
+                        if ( temporary.detect_collision() ) {
+                            collision_detected = true;
+                            std::cout << "Collision detected during Graphic_viewer::animate_A_star" << std::endl;
+                        }
+                        iterations += 1;
+                        movement_clock.restart();
+                    } else sf::sleep(sf::milliseconds(1));
+                }
+            }
+            animation_clock.restart();
+        } else sf::sleep(sf::milliseconds(10));
+    }
+}

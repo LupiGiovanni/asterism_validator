@@ -36,8 +36,8 @@ constexpr double DESTINATION_REACHED_TOLERANCE = BOARDS_CRUISE_VELOCITY * SIMULA
 enum class Grid_type {isometric, manhattan};
 enum class Fov_options {fov_small_excluded, fov_large_excluded, none};
 
-constexpr auto GRID_TYPE = Grid_type::isometric;
-constexpr auto FOV_OPTIONS = Fov_options::none;
+constexpr auto GRID_TYPE = Grid_type::manhattan;
+constexpr auto FOV_OPTIONS = Fov_options::fov_large_excluded;
 constexpr double GRID_SIZE = 30; // mm
 constexpr double HEURISTIC_WEIGHT = 1.3;
 constexpr double BOARD_BUFFER_WIDTH = 10.; // mm
