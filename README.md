@@ -1,4 +1,4 @@
-> **WARNING!** THIS IS OLD CODE, NEW CODE IS AVAILABLE AT <https://github.com/LupiGiovanni/Pathfinder> AND AT <https://github.com/LupiGiovanni/Simulator>
+> **WARNING!** THIS IS OLD CODE, NEW CODE IS AVAILABLE AT <https://github.com/LupiGiovanni/Pathfinder>
 
 # Asterism validator
 
